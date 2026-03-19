@@ -1,21 +1,21 @@
-# SonarQube Setup and SQ Report Generation for COBOL Programs
+# SonarQube Setup and SQ Report Generation for COBOL Programs (macOS)
 
-This document explains how to install, start, and run SonarQube analysis for COBOL programs using SonarScanner. Follow the steps carefully to avoid errors.
+This document explains how to install, start, and run SonarQube analysis for COBOL programs using SonarScanner on **macOS**.
 
 ---
 
-## 1. Prerequisites
+# 1. Prerequisites
 
 Before starting, ensure the following software is installed:
 
-- Java JDK 17 or later  
-- SonarQube Server  
-- SonarScanner  
+- Java JDK 17 or later
+- SonarQube Server
+- SonarScanner
 - COBOL Plugin (if required)
 
 ---
 
-## 2. Install Java
+# 2. Install Java
 
 SonarQube requires Java.
 
@@ -31,15 +31,21 @@ Expected output:
 java version "17.x.x"
 ```
 
-If Java is not installed, download it from:
+If Java is not installed, install it using Homebrew:
 
-https://adoptium.net/
+```bash
+brew install openjdk@17
+```
 
-Install **JDK 17 or later**.
+After installation, verify again:
+
+```bash
+java -version
+```
 
 ---
 
-## 3. Download SonarQube
+# 3. Download SonarQube
 
 Download SonarQube Community Edition from:
 
@@ -47,41 +53,63 @@ https://www.sonarsource.com/products/sonarqube/downloads/
 
 Extract the downloaded zip file.
 
-Example installation directory:
+Example location:
 
 ```
-C:\sonarqube
+~/sonarqube-26.3.0
+```
+
+Folder structure will look like:
+
+```
+sonarqube-26.3.0
+├── bin
+├── conf
+├── data
+├── extensions
+├── logs
+└── temp
 ```
 
 ---
 
-## 4. Start SonarQube Server
+# 4. Start SonarQube Server (macOS)
 
-Navigate to the SonarQube bin directory.
-
-Example:
-
-```
-C:\sonarqube\bin\windows-x86-64
-```
-
-Run the following command:
+Navigate to the SonarQube folder:
 
 ```bash
-StartSonar.bat
+cd ~/sonarqube-26.3.0
 ```
 
-Wait until the console displays:
+Go to the macOS startup directory:
+
+```bash
+cd bin/macosx-universal-64
+```
+
+Start SonarQube:
+
+```bash
+./sonar.sh start
+```
+
+Check status:
+
+```bash
+./sonar.sh status
+```
+
+Expected output:
 
 ```
-SonarQube is operational
+SonarQube is running
 ```
 
 ---
 
-## 5. Open SonarQube Dashboard
+# 5. Open SonarQube Dashboard
 
-Open a browser and go to:
+Open your browser and go to:
 
 ```
 http://localhost:9000
@@ -94,17 +122,17 @@ Username: admin
 Password: admin
 ```
 
-After first login, SonarQube will ask you to change the password.
+You will be prompted to change the password after the first login.
 
 ---
 
-## 6. Generate SonarQube Token
+# 6. Generate SonarQube Token
 
-A token is required to authenticate SonarScanner.
+A token is required for authentication.
 
 Steps:
 
-1. Click the **profile icon** (top right corner)
+1. Click the **profile icon**
 2. Go to **My Account**
 3. Click **Security**
 4. Generate a new token
@@ -115,28 +143,16 @@ Example:
 Token Name: sonar-token
 ```
 
-Copy the generated token. You will use it later.
+Copy the generated token.
 
 ---
 
-## 7. Install SonarScanner
+# 7. Install SonarScanner (macOS)
 
-Download SonarScanner:
+Install SonarScanner using Homebrew:
 
-https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonarscanner/
-
-Extract the folder.
-
-Example installation path:
-
-```
-C:\sonar-scanner
-```
-
-Add the following directory to **System PATH**:
-
-```
-C:\sonar-scanner\bin
+```bash
+brew install sonar-scanner
 ```
 
 Verify installation:
@@ -153,30 +169,36 @@ SonarScanner version x.x
 
 ---
 
-## 8. Create Project Folder
+# 8. Create Project Folder
 
-Create a folder for the COBOL project.
+Create a folder for your COBOL project.
 
 Example:
 
-```
-Unused1
+```bash
+mkdir Unused1
+cd Unused1
 ```
 
 Project structure:
 
 ```
 Unused1
-│
 ├── program.cbl
 └── sonar-project.properties
 ```
 
 ---
 
-## 9. Add COBOL Program
+# 9. Add COBOL Program
 
-Example COBOL program:
+Create a file named:
+
+```
+program.cbl
+```
+
+Example COBOL code:
 
 ```cobol
 IDENTIFICATION DIVISION.
@@ -202,11 +224,11 @@ Note:
 WS-AGE is declared but never used.
 ```
 
-This will create an **Unused Variable rule violation**.
+This will generate an **Unused Variable rule violation**.
 
 ---
 
-## 10. Create sonar-project.properties File
+# 10. Create sonar-project.properties File
 
 Create a file named:
 
@@ -235,19 +257,19 @@ Replace:
 YOUR_TOKEN
 ```
 
-with the token generated in Step 6.
+with the token generated earlier.
 
 ---
 
-## 11. Run SonarScanner
+# 11. Run SonarScanner
 
-Open terminal in the project folder:
+Open terminal inside the project folder:
 
 ```bash
 cd Unused1
 ```
 
-Run the scanner:
+Run SonarScanner:
 
 ```bash
 sonar-scanner
@@ -255,9 +277,9 @@ sonar-scanner
 
 SonarScanner will:
 
-1. Read the configuration file
+1. Read the `sonar-project.properties` file
 2. Analyze the COBOL program
-3. Upload results to SonarQube
+3. Upload results to the SonarQube server
 
 Expected output:
 
@@ -267,9 +289,9 @@ ANALYSIS SUCCESSFUL
 
 ---
 
-## 12. View SonarQube Report
+# 12. View SonarQube Report
 
-Open SonarQube in browser:
+Open:
 
 ```
 http://localhost:9000
@@ -297,9 +319,9 @@ Unused Variable: WS-AGE
 
 ---
 
-## 13. Troubleshooting
+# 13. Troubleshooting
 
-### SonarQube not starting
+## SonarQube not starting
 
 Check Java version:
 
@@ -311,7 +333,7 @@ Java must be **17 or later**.
 
 ---
 
-### Port 9000 already in use
+## Port 9000 already in use
 
 Edit:
 
@@ -325,19 +347,23 @@ Change:
 sonar.web.port=9001
 ```
 
-Restart SonarQube.
+Restart SonarQube:
+
+```bash
+./sonar.sh restart
+```
 
 ---
 
-### SonarScanner command not recognized
+## SonarScanner command not found
 
-Ensure the following path is added to system PATH:
+Install using Homebrew:
 
+```bash
+brew install sonar-scanner
 ```
-C:\sonar-scanner\bin
-```
 
-Restart the terminal and run:
+Verify installation:
 
 ```bash
 sonar-scanner -v
@@ -345,16 +371,16 @@ sonar-scanner -v
 
 ---
 
-## 14. Workflow Summary
+# 14. Workflow Summary
 
-1. Install Java  
-2. Download SonarQube  
-3. Start SonarQube server  
-4. Open dashboard at `http://localhost:9000`  
-5. Generate authentication token  
-6. Install SonarScanner  
-7. Create project folder  
-8. Add COBOL program  
-9. Create `sonar-project.properties`  
-10. Run `sonar-scanner`  
+1. Install Java
+2. Download SonarQube
+3. Start SonarQube server
+4. Open dashboard at `http://localhost:9000`
+5. Generate authentication token
+6. Install SonarScanner
+7. Create project folder
+8. Add COBOL program
+9. Create `sonar-project.properties`
+10. Run `sonar-scanner`
 11. View SQ report in SonarQube
