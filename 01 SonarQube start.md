@@ -1,11 +1,11 @@
 # SonarQube Setup and SQ Report Generation for COBOL Programs (macOS)
 
-This guide explains how to run **SonarQube Server and SonarScanner on macOS** to generate an **SQ report for COBOL programs**.
+This guide explains how to run **SonarQube Server** and **SonarScanner** on **macOS** to generate a **SonarQube (SQ) report for COBOL programs**.
 
-The process uses **two terminals**:
+The workflow uses **two terminals**:
 
-- **Terminal 1 → Run SonarQube Server**
-- **Terminal 2 → Run SonarScanner**
+* **Terminal 1 → Run SonarQube Server**
+* **Terminal 2 → Run SonarScanner**
 
 ---
 
@@ -13,12 +13,12 @@ The process uses **two terminals**:
 
 Ensure the following are installed:
 
-- Java JDK 17 or later
-- SonarQube Server
-- SonarScanner
-- COBOL Plugin (if required)
+* **Java JDK 17 or later**
+* **SonarQube Server**
+* **SonarScanner**
+* **COBOL Plugin (if required)**
 
-Check Java installation:
+### Check Java Installation
 
 ```bash
 java -version
@@ -40,22 +40,22 @@ brew install openjdk@17
 
 # 2. Download SonarQube
 
-Download SonarQube Community Edition:
+Download **SonarQube Community Edition**:
 
 https://www.sonarsource.com/products/sonarqube/downloads/
 
-Extract the zip file.
+Extract the ZIP file.
 
 Example location:
 
 ```
-/Users/mac/sonarqube-26.3.0
+/Users/mac/Library/CloudStorage/OneDrive-Personal/UNISYS/sonarqube-26.3.0.120487
 ```
 
-Folder structure:
+Example folder structure:
 
 ```
-sonarqube-26.3.0
+sonarqube-26.3.0.120487
 ├── bin
 ├── conf
 ├── data
@@ -66,17 +66,17 @@ sonarqube-26.3.0
 
 ---
 
-# 3. TERMINAL 1 — Start SonarQube Server
+# 3. Start SonarQube Server (Terminal 1)
 
 Open **Terminal 1**.
 
-### Step 1 — Navigate to SonarQube folder
+### Step 1 — Navigate to SonarQube directory
 
 ```bash
 cd "/Users/mac/Library/CloudStorage/OneDrive-Personal/UNISYS/sonarqube-26.3.0.120487"
 ```
 
-### Step 2 — Go to macOS startup directory
+### Step 2 — Move to macOS startup folder
 
 ```bash
 cd bin/macosx-universal-64
@@ -100,13 +100,13 @@ Expected output:
 SonarQube is running
 ```
 
-⚠️ Keep this terminal running.
+⚠️ **Keep this terminal running.**
 
 ---
 
 # 4. Open SonarQube Dashboard
 
-Open browser:
+Open the browser and go to:
 
 ```
 http://localhost:9000
@@ -119,18 +119,16 @@ Username: admin
 Password: admin
 ```
 
-After first login, change the password.
+After first login, you will be asked to **change the password**.
 
 ---
 
 # 5. Generate SonarQube Token
 
-Steps:
-
 1. Click **Profile Icon**
-2. Go to **My Account**
-3. Click **Security**
-4. Generate Token
+2. Select **My Account**
+3. Go to **Security**
+4. Click **Generate Token**
 
 Example:
 
@@ -142,11 +140,11 @@ Copy the generated token.
 
 ---
 
-# 6. Install SonarScanner (macOS)
+# 6. Install SonarScanner (Terminal 2)
 
 Open **Terminal 2**.
 
-Install SonarScanner using Homebrew:
+Install using **Homebrew**:
 
 ```bash
 brew install sonar-scanner
@@ -161,14 +159,14 @@ sonar-scanner -v
 Expected output:
 
 ```
-SonarScanner version x.x
+SonarScanner x.x.x
 ```
 
 ---
 
 # 7. Create Project Folder
 
-In **Terminal 2**, create the project directory.
+Create a project directory:
 
 ```bash
 mkdir Unused1
@@ -187,13 +185,13 @@ Unused1
 
 # 8. Add COBOL Program
 
-Create a file named:
+Create a COBOL file:
 
 ```
 program.cbl
 ```
 
-Example COBOL program:
+Example program:
 
 ```cobol
 IDENTIFICATION DIVISION.
@@ -219,7 +217,7 @@ Note:
 WS-AGE is declared but never used.
 ```
 
-This will produce an **Unused Variable rule violation**.
+This triggers the **Unused Variable rule violation**.
 
 ---
 
@@ -252,19 +250,19 @@ Replace:
 YOUR_TOKEN
 ```
 
-with the token generated earlier.
+with your generated **SonarQube token**.
 
 ---
 
-# 10. TERMINAL 2 — Run SonarScanner
+# 10. Run SonarScanner (Terminal 2)
 
-Ensure you are inside the project folder:
+Ensure you are inside the project directory:
 
 ```bash
 cd Unused1
 ```
 
-Run analysis:
+Run the scanner:
 
 ```bash
 sonar-scanner
@@ -274,7 +272,7 @@ SonarScanner will:
 
 1. Read `sonar-project.properties`
 2. Analyze the COBOL program
-3. Send results to the SonarQube server
+3. Send results to SonarQube server
 
 Expected output:
 
@@ -284,9 +282,9 @@ ANALYSIS SUCCESSFUL
 
 ---
 
-# 11. View SQ Report
+# 11. View SonarQube Report
 
-Open browser:
+Open:
 
 ```
 http://localhost:9000
@@ -298,15 +296,15 @@ Navigate to:
 Projects → Unused1
 ```
 
-You will see:
+The dashboard will show:
 
-- Bugs
-- Code Smells
-- Vulnerabilities
-- Security Hotspots
-- Rule Violations
+* Bugs
+* Code Smells
+* Vulnerabilities
+* Security Hotspots
+* Rule Violations
 
-Example:
+Example issue:
 
 ```
 Unused Variable: WS-AGE
@@ -316,7 +314,7 @@ Unused Variable: WS-AGE
 
 # 12. Troubleshooting
 
-## SonarQube not starting
+## SonarQube Not Starting
 
 Check Java version:
 
@@ -324,13 +322,13 @@ Check Java version:
 java -version
 ```
 
-Must be **Java 17 or later**.
+Java **17 or later** is required.
 
 ---
 
-## Port 9000 already in use
+## Port 9000 Already in Use
 
-Edit file:
+Edit:
 
 ```
 sonarqube/conf/sonar.properties
@@ -350,9 +348,9 @@ Restart server:
 
 ---
 
-## SonarScanner command not found
+## SonarScanner Command Not Found
 
-Install using Homebrew:
+Install with Homebrew:
 
 ```bash
 brew install sonar-scanner
@@ -368,22 +366,35 @@ sonar-scanner -v
 
 # 13. Workflow Summary
 
-Terminal 1:
+### Terminal 1 — Start SonarQube
 
-```
+```bash
 cd sonarqube/bin/macosx-universal-64
 ./sonar.sh start
 ```
 
-Terminal 2:
+### Terminal 2 — Run Scanner
 
-```
+```bash
 cd Unused1
 sonar-scanner
 ```
 
-Open report:
+### Open Report
 
 ```
 http://localhost:9000
 ```
+
+---
+
+# Result
+
+You will see a **SonarQube SQ Report** showing:
+
+* Code Smells
+* Bugs
+* Vulnerabilities
+* Rule Violations
+
+This can be used to validate **COBOL static analysis rules**.
